@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0912">
+<title>Shiwant Arya | My Personal World</title>
+<style>
+:root {
+ --bg:#0b0912; --card:#171322; --pink:#f2b8d8;
+ --blue:#a8d9f4; --white:#fff; --muted:#aaa5b7;
+ --border:#ffffff20;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:radial-gradient(ellipse at top,#251c39,transparent 55%),var(--bg);
+ color:var(--white);font-family:system-ui,sans-serif;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+#loader{
+ position:fixed;inset:0;z-index:100;background:#090710;
+ display:grid;place-items:center;text-align:center;
+ transition:.8s;
+}
+#loader.hide{opacity:0;visibility:hidden}
+.load-content{width:90%;max-width:550px}
+.load-content h1{font-size:clamp(28px,7vw,50px);letter-spacing:4px}
+.load-content h1 span{color:var(--pink)}
+.loader-line{height:3px;background:#333;margin:25px auto;width:220px}
+.loader-line:after{
+ content:"";display:block;height:100%;width:0;
+ background:linear-gradient(90deg,var(--pink),var(--blue));
+ animation:progress 2.5s forwards;
+}
+@keyframes progress{to{width:100%}}
+.skip{position:absolute;right:25px;top:25px}
+.btn{
+ background:#ffffff0c;border:1px solid var(--pink);
+ color:white;padding:11px 20px;border-radius:30px;cursor:pointer;
+}
+.btn:hover{background:#f2b8d822}
+header{
+ position:sticky;top:0;z-index:20;
+ background:#0b0912dd;backdrop-filter:blur(15px);
+ border-bottom:1px solid var(--border);
+}
+.nav{
+ max-width:1100px;margin:auto;padding:17px 5%;
+ display:flex;justify-content:space-between;align-items:center;
+}
+.logo{font-weight:900;letter-spacing:3px}
+.logo span{color:var(--pink)}
+.navlinks{display:flex;gap:18px;font-size:12px;color:var(--muted)}
+.navlinks a:hover{color:var(--pink)}
+.hero{
+ min-height:95vh;display:grid;place-items:center;text-align:center;
+ padding:60px 20px;
+}
+.hero-inner{max-width:750px}
+.symbol{
+ width:115px;height:115px;margin:auto auto 25px;
+ border:1px solid var(--pink);border-radius:50%;
+ display:grid;place-items:center;font-size:48px;
+ box-shadow:0 0 45px #f2b8d822;
+}
+.eyebrow{color:var(--pink);letter-spacing:4px;font-size:11px}
+.hero h1{
+ font-size:clamp(40px,9vw,85px);margin:15px 0;
+ letter-spacing:3px;
+ background:linear-gradient(90deg,#fff,var(--pink),var(--blue));
+ background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);line-height:2}
+.enter{margin-top:20px;padding:15px 27px;letter-spacing:2px}
+main{max-width:1050px;width:90%;margin:auto}
+section{padding:65px 0;scroll-margin-top:75px}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{font-size:clamp(25px,5vw,38px);margin:10px 0}
+.section-title p{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
+.card{
+ background:linear-gradient(145deg,#ffffff0d,#ffffff04);
+ border:1px solid var(--border);border-radius:18px;
+ padding:24px;transition:.3s;min-height:140px;
+}
+.card:hover{transform:translateY(-5px);border-color:var(--pink)}
+.card.wide{grid-column:1/-1}
+.card .icon{font-size:27px}
+.card h3{font-size:15px;letter-spacing:1px;margin:10px 0}
+.card p{color:var(--muted);line-height:1.9;margin:0;font-size:14px}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.pill{
+ border:1px solid #f2b8d855;border-radius:30px;
+ padding:7px 13px;font-size:12px;color:#f4d5e6;
+}
+.quote{
+ text-align:center;margin:30px 0 65px;padding:45px 20px;
+ border-block:1px solid var(--border);
+}
+.quote h2{font-size:clamp(20px,4vw,30px);line-height:1.7}
+.quote p{color:var(--pink);letter-spacing:3px;font-size:11px}
+.secret{
+ display:inline-block;border:1px dashed var(--pink);
+ padding:8px 18px;border-radius:30px;color:var(--pink);
+}
+.social{
+ display:inline-block;margin:8px;padding:12px 20px;
+ border:1px solid var(--pink);border-radius:30px;
+ color:var(--pink);transition:.3s;
+}
+.social:hover{background:#f2b8d822;transform:translateY(-3px)}
+footer{
+ text-align:center;padding:30px;border-top:1px solid var(--border);
+ color:var(--muted);font-size:13px;
+}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:650px){
+ .nav{flex-wrap:wrap;gap:12px}
+ .navlinks{gap:11px;font-size:10px;flex-wrap:wrap}
+ .grid{grid-template-columns:1fr}
+ .card.wide{grid-column:auto}
+ section{padding:48px 0}
+ .hero{min-height:85vh}
+}
+@media(prefers-reduced-motion:reduce){
+ *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+ <button class="btn skip" onclick="start()">SKIP →</button>
+ <div class="load-content">
+  <div class="eyebrow">A PERSONAL EXPERIENCE</div>
+  <h1>INITIALIZING <span>MY WORLD...</span></h1>
+  <div class="loader-line"></div>
+  <p class="eyebrow">PLEASE WAIT A MOMENT</p>
+ </div>
+</div>
+
+<header>
+ <div class="nav">
+  <a class="logo" href="#home">SHIWANT<span>.</span></a>
+  <nav class="navlinks">
+   <a href="#personal">PERSONAL</a>
+   <a href="#about">ABOUT</a>
+   <a href="#favorites">FAVORITES</a>
+   <a href="#interests">INTERESTS</a>
+   <a href="#contact">CONTACT</a>
+  </nav>
+ </div>
+</header>
+
+<div class="hero" id="home">
+ <div class="hero-inner">
+  <div class="symbol">𓆩♡𓆪</div>
+  <div class="eyebrow">WELCOME TO MY PERSONAL WORLD</div>
+  <h1>SHIWANT ARYA</h1>
+  <p>
+   A heart full of love, a soul full of peace.<br>
+   🪷 प्रेम • करुणा • सुकून<br>
+   ☸️ Guided by Buddha's wisdom<br>
+   🌙 Soft heart, pure soul & endless dreams. 🕊️
+  </p>
+  <button class="btn enter" onclick="document.querySelector('#personal').scrollIntoView({behavior:'smooth'})">
+   ✦ ENTER MY WORLD →
+  </button>
+ </div>
+</div>
+
+<main>
+
+<section id="personal">
+ <div class="section-title reveal">
+  <div class="eyebrow">01 — GET TO KNOW ME</div>
+  <h2>Personal Information</h2>
+  <p>A few details about my identity</p>
+ </div>
+ <div class="grid">
+  <article class="card reveal"><div class="icon">👤</div><h3>FULL NAME</h3><p>Shiwant Arya</p></article>
+  <article class="card reveal"><div class="icon">♡</div><h3>NICKNAME</h3><p>Bantu</p></article>
+  <article class="card reveal"><div class="icon">🎂</div><h3>BIRTHDAY</h3><p>15 July</p></article>
+  <article class="card reveal"><div class="icon">📍</div><h3>HOMETOWN</h3><p>Vaishali, Bihar, India</p></article>
+ </div>
+</section>
+
+<section id="about">
+ <div class="section-title reveal">
+  <div class="eyebrow">02 — MY PERSONALITY</div>
+  <h2>About Me</h2>
+  <p>My thoughts, nature and lifestyle</p>
+ </div>
+ <div class="grid">
+  <article class="card wide reveal">
+   <div class="icon">🪷</div><h3>MY INTRODUCTION</h3>
+   <p>
+    𓆩♡𓆪 A heart full of love, a soul full of peace.<br>
+    🪷 प्रेम • करुणा • सुकून<br>
+    ☸️ Guided by Buddha's wisdom<br>
+    🌙 Soft heart, pure soul & endless dreams. 🕊️
+   </p>
+  </article>
+  <article class="card reveal">
+   <div class="icon">🌙</div><h3>MY NATURE</h3>
+   <p>Caring • Silent • Funny • Loyal</p>
+  </article>
+  <article class="card reveal">
+   <div class="icon">🌿</div><h3>MY LIFESTYLE</h3>
+   <p>Simple living, peaceful life, spirituality, music, self-improvement and study.</p>
+  </article>
+ </div>
+</section>
+
+<section id="favorites">
+ <div class="section-title reveal">
+  <div class="eyebrow">03 — THINGS I LOVE</div>
+  <h2>My Favorites</h2>
+  <p>Little things that bring happiness</p>
+ </div>
+ <div class="grid">
+  <article class="card reveal">
+   <div class="icon">🍗</div><h3>FAVOURITE FOOD</h3>
+   <p>Chicken 🐔🍗, Mutton and Fish 🐟🐠</p>
+  </article>
+  <article class="card reveal">
+   <div class="icon">🎨</div><h3>FAVOURITE COLOURS</h3>
+   <p>Baby Pink 🩷, Sky Blue 🩵 and White 🤍</p>
+  </article>
+  <article class="card reveal">
+   <div class="icon">🪷</div><h3>FAVOURITE FLOWER</h3>
+   <p>Lotus</p>
+  </article>
+  <article class="card reveal">
+   <div class="icon">🎶</div><h3>FAVOURITE SINGERS</h3>
+   <p>Arijit Singh, Shreya Ghoshal, Khesari Lal Yadav, Kalpana Patowary and Jubin Nautiyal.</p>
+  </article>
+  <article class="card wide reveal">
+   <div class="icon">🏔️</div><h3>FAVOURITE PLACES</h3>
+   <div class="pills">
+    <span class="pill">Mountains</span><span class="pill">Nature</span>
+    <span class="pill">Rivers</span><span class="pill">Peaceful Places</span>
+    <span class="pill">Temples</span><span class="pill">Monasteries</span>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section id="interests">
+ <div class="section-title reveal">
+  <div class="eyebrow">04 — MY PASSION</div>
+  <h2>Interests & Hobbies</h2>
+  <p>What I enjoy doing</p>
+ </div>
+ <div class="grid">
+  <article class="card reveal"><div class="icon">🎵</div><h3>MUSIC</h3><p>Music and songs are part of my world.</p></article>
+  <article class="card reveal"><div class="icon">🎤</div><h3>SINGING</h3><p>Expressing feelings through melodies.</p></article>
+  <article class="card reveal"><div class="icon">📚</div><h3>STUDY</h3><p>Learning, growing and gaining knowledge.</p></article>
+  <article class="card reveal"><div class="icon">🎯</div><h3>MY GOAL</h3><p><span class="secret">🔒 SECRET</span></p></article>
+ </div>
+</section>
+
+<section>
+ <div class="quote reveal">
+  <div class="eyebrow">A THOUGHT FROM MY HEART</div>
+  <h2>“Dil saaf rakho, soch unchi rakho aur zindagi ko sukoon se jiyo. Jo tumhara hai, woh waqt aane par zaroor milega.”</h2>
+  <p>— MY LIFE PHILOSOPHY 🪷</p>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="section-title reveal">
+  <div class="eyebrow">05 — LET'S CONNECT</div>
+  <h2>Contact Me</h2>
+  <p>Find me on Instagram</p>
+ </div>
+ <div style="text-align:center" class="reveal">
+  <a class="social" href="https://instagram.com/s0ft_v1be" target="_blank" rel="noopener">📸 @s0ft_v1be ↗</a>
+  <a class="social" href="https://instagram.com/s.urr.sweetheartt" target="_blank" rel="noopener">📸 @s.urr.sweetheartt ↗</a>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <p>Made with ♡ by SHIWANT ARYA</p>
+ <p>MY PERSONAL WORLD · 🪷</p>
+</footer>
+
+<script>
+function start(){
+ document.getElementById('loader').classList.add('hide');
+}
+window.addEventListener('load',()=>setTimeout(start,2700));
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
